@@ -17,6 +17,21 @@
 
 ## 🚀 安装
 
+### 1. 克隆并下载第三方库
+
+`vendor/` 目录未入库（第三方库），克隆后需手动下载 marked + highlight.js：
+
+```bash
+git clone https://github.com/techdou/mp-publisher.git
+cd mp-publisher
+mkdir vendor
+# Windows PowerShell 用 Invoke-WebRequest，Linux/Mac 用 curl
+curl -L -o vendor/marked.min.js https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js
+curl -L -o vendor/highlight.min.js https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js
+```
+
+### 2. 加载扩展
+
 1. 打开 Chrome，访问 `chrome://extensions/`
 2. 右上角开启 **「开发者模式」**
 3. 点击 **「加载已解压的扩展程序」**，选择本目录 `mp-publisher/`
