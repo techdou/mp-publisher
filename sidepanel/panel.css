@@ -1,0 +1,366 @@
+/**
+ * 侧边栏样式
+ * 沿用 HVE 调色板：琥珀 #D97706 主色，#FAF9F7 背景，#2D2B28 文字
+ * 沿用 HVE 按钮系统：.btn-primary（渐变琥珀）/ .btn-ghost（白底描边）
+ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #FAF9F7;
+  color: #2D2B28;
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mpp-panel-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ---------- 顶栏 ---------- */
+.mpp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid #E8E5E0;
+}
+.mpp-header-left { display: flex; align-items: center; gap: 10px; }
+.mpp-logo-tile {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #D97706, #B45309);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+}
+.mpp-header-text h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.mpp-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #92400E;
+  background: #FEF3C7;
+  padding: 1px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+}
+
+/* ---------- 标签栏 ---------- */
+.mpp-tabs {
+  display: flex;
+  padding: 0 12px;
+  border-bottom: 1px solid #E8E5E0;
+  background: #FFFDF9;
+}
+.mpp-tab {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  gap: 5px;
+  padding: 11px 4px;
+  border: none;
+  background: transparent;
+  color: #9C8E82;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+.mpp-tab:hover { color: #5D534A; }
+.mpp-tab.active {
+  color: #D97706;
+  border-bottom-color: #D97706;
+  font-weight: 600;
+}
+
+/* ---------- 面板 ---------- */
+.mpp-tab-panel { display: none; padding: 16px 20px; flex: 1; }
+.mpp-tab-panel.active { display: block; }
+
+.mpp-section { margin-bottom: 14px; }
+.mpp-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 7px;
+}
+.mpp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5D534A;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.mpp-hint {
+  font-size: 11px;
+  color: #9C8E82;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.mpp-hint b { color: #5D534A; font-weight: 600; }
+
+/* ---------- 输入控件 ---------- */
+.mpp-input, .mpp-textarea, .mpp-select {
+  width: 100%;
+  border: 1px solid #E8E5E0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #2D2B28;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.mpp-input:focus, .mpp-textarea:focus, .mpp-select:focus {
+  outline: none;
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.08);
+}
+.mpp-textarea {
+  min-height: 130px;
+  resize: vertical;
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mpp-select { cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235D534A' stroke-width='1.5'><path d='M1 1l5 5 5-5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+  padding-right: 28px;
+}
+
+/* ---------- 分段控件 ---------- */
+.mpp-segment {
+  display: flex;
+  background: #F0EDE8;
+  border-radius: 8px;
+  padding: 2px;
+}
+.mpp-seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #5D534A;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.mpp-seg-btn.active {
+  background: #fff;
+  color: #D97706;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 按钮 ---------- */
+.mpp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+.mpp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.mpp-btn-primary {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+}
+.mpp-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #B45309, #92400E);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+}
+.mpp-btn-ghost {
+  background: #fff;
+  color: #5D534A;
+  border: 1px solid #E8E5E0;
+}
+.mpp-btn-ghost:hover:not(:disabled) {
+  background: #F5F2ED;
+  border-color: #D4CFC7;
+}
+.mpp-btn-block { width: 100%; padding: 11px; }
+.mpp-action-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mpp-action-row .mpp-btn { flex: 1; }
+.mpp-btn-text {
+  border: none;
+  background: transparent;
+  color: #D97706;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 4px;
+}
+.mpp-btn-text:hover { text-decoration: underline; }
+
+/* ---------- 警告 ---------- */
+.mpp-warnings {
+  margin-bottom: 14px;
+  background: #FEF3C7;
+  border-left: 3px solid #D97706;
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #7C5A2E;
+  line-height: 1.6;
+}
+.mpp-warnings .mpp-warn-item { display: block; margin: 2px 0; }
+
+/* ---------- 预览 ---------- */
+.mpp-preview-host {
+  background: #fff;
+  border: 1px solid #E8E5E0;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.mpp-preview-empty {
+  display: flex; align-items: center; justify-content: center;
+  height: 200px;
+  color: #B8ADA4;
+  font-size: 12px;
+}
+
+/* 677px 仿真容器（侧边栏窄时自动缩放，但内部按 677 渲染） */
+.mpp-preview-content {
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  color: #3f3f3f;
+  line-height: 1.75;
+  word-break: break-word;
+}
+.mpp-preview-content h1, .mpp-preview-content h2, .mpp-preview-content h3 { margin: 16px 0 10px; }
+.mpp-preview-content img { max-width: 100%; }
+.mpp-preview-content pre { overflow-x: auto; }
+
+/* ---------- 模版库列表 ---------- */
+.mpp-tpl-list { display: flex; flex-direction: column; gap: 8px; }
+.mpp-tpl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #E8E5E0;
+  border-radius: 9px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.mpp-tpl-item:hover { border-color: #D4CFC7; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); }
+.mpp-tpl-item.active {
+  border-color: #D97706;
+  background: #FFFBEB;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+.mpp-tpl-info { flex: 1; min-width: 0; }
+.mpp-tpl-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2D2B28;
+  margin-bottom: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mpp-tpl-meta {
+  font-size: 10px;
+  color: #9C8E82;
+  letter-spacing: 0.2px;
+}
+.mpp-tpl-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.mpp-tpl-tag.builtin { background: #FEF3C7; color: #92400E; }
+.mpp-tpl-tag.cloned  { background: #DBEAFE; color: #1E40AF; }
+.mpp-tpl-tag.manual  { background: #F0EDE8; color: #5D534A; }
+.mpp-tpl-actions { display: flex; gap: 4px; }
+.mpp-tpl-actions button {
+  border: none; background: transparent; cursor: pointer;
+  padding: 4px; border-radius: 5px; color: #9C8E82;
+  display: flex; align-items: center;
+}
+.mpp-tpl-actions button:hover { background: #F0EDE8; color: #D97706; }
+.mpp-tpl-actions button.danger:hover { color: #DC2626; }
+
+.mpp-loading, .mpp-empty-state {
+  text-align: center;
+  color: #B8ADA4;
+  font-size: 12px;
+  padding: 30px 0;
+}
+
+/* ---------- 状态区 ---------- */
+.mpp-status-area {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 20px;
+}
+.mpp-status-area.success { color: #166534; }
+.mpp-status-area.error { color: #DC2626; }
+.mpp-status-area.info { color: #5D534A; }
+
+/* ---------- toast ---------- */
+.mpp-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: #2D2B28;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.mpp-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.mpp-toast.success { background: #16A34A; }
+.mpp-toast.error { background: #DC2626; }
+
+/* ---------- 滚动条 ---------- */
+.mpp-preview-host::-webkit-scrollbar { width: 6px; }
+.mpp-preview-host::-webkit-scrollbar-thumb { background: #D4CFC7; border-radius: 3px; }
+.mpp-preview-host::-webkit-scrollbar-thumb:hover { background: #B8ADA4; }

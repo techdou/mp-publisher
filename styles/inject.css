@@ -1,0 +1,49 @@
+/**
+ * 注入到目标页面的样式（抓取高亮 UI）
+ * 沿用 HVE 风格：data-mpp-* 属性选择器 + !important + 2147483640+ z-index
+ * 所有注入元素必须带 data-mpp-editor="true"（便于剥离）
+ */
+
+/* 抓取成功 toast */
+[data-mpp-toast] {
+  position: fixed !important;
+  bottom: 30px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(40px) !important;
+  background: #2D2B28 !important;
+  color: #fff !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  writing-mode: horizontal-tb !important;
+  direction: ltr !important;
+}
+[data-mpp-toast].mpp-toast-show {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* 仿刻时的正文高亮闪 */
+[data-mpp-extract-flash] {
+  position: fixed !important;
+  background: rgba(217, 119, 6, 0.18) !important;
+  border: 2px solid #D97706 !important;
+  border-radius: 8px !important;
+  pointer-events: none !important;
+  z-index: 2147483640 !important;
+  animation: mpp-flash 0.9s ease-out forwards !important;
+  writing-mode: horizontal-tb !important;
+  direction: ltr !important;
+}
+@keyframes mpp-flash {
+  0%   { opacity: 0; transform: scale(1.02); }
+  20%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}

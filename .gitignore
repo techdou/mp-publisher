@@ -1,0 +1,23 @@
+# 第三方库（可从 CDN 重新下载，见 README）
+vendor/
+
+# 测试产物
+test-article-screenshot.jpg
+*-screenshot.png
+*-screenshot.jpg
+
+# 临时文件
+webbridge-req.json
+_check*.js
+*.tmp
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp

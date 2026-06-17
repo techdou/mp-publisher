@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MP Publisher · 公众号一键发布</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="mpp-panel-container">
+
+    <!-- 顶栏 -->
+    <header class="mpp-header">
+      <div class="mpp-header-left">
+        <span class="mpp-logo-tile">
+          <!-- 内联 SVG，沿用 HVE 风格 -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <div class="mpp-header-text">
+          <h2>公众号一键发布</h2>
+          <span class="mpp-badge">MP Publisher</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 标签栏 -->
+    <nav class="mpp-tabs" role="tablist">
+      <button class="mpp-tab active" data-tab="render" role="tab">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        <span>渲染</span>
+      </button>
+      <button class="mpp-tab" data-tab="library" role="tab">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>模版库</span>
+      </button>
+      <button class="mpp-tab" data-tab="clone" role="tab">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>仿刻</span>
+      </button>
+    </nav>
+
+    <!-- ============ 标签1：渲染 ============ -->
+    <section class="mpp-tab-panel active" id="tab-render">
+      <div class="mpp-section">
+        <label class="mpp-label">输入类型</label>
+        <div class="mpp-segment">
+          <button class="mpp-seg-btn active" data-input-type="markdown">Markdown</button>
+          <button class="mpp-seg-btn" data-input-type="html">富文本 HTML</button>
+        </div>
+      </div>
+
+      <div class="mpp-section">
+        <label class="mpp-label">内容</label>
+        <textarea id="render-input" class="mpp-textarea" placeholder="在此粘贴 Markdown 或富文本 HTML，也可在任意网页右键「发送到公众号渲染器」自动填入。"></textarea>
+      </div>
+
+      <div class="mpp-section">
+        <label class="mpp-label">套用模版</label>
+        <select id="render-template" class="mpp-select"></select>
+      </div>
+
+      <div class="mpp-action-row">
+        <button id="btn-render" class="mpp-btn mpp-btn-primary">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>渲染预览</span>
+        </button>
+        <button id="btn-copy" class="mpp-btn mpp-btn-ghost" disabled>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>一键复制</span>
+        </button>
+      </div>
+
+      <!-- 警告区 -->
+      <div id="render-warnings" class="mpp-warnings" style="display:none;"></div>
+
+      <!-- 预览 -->
+      <div class="mpp-section">
+        <label class="mpp-label">公众号预览（677px 仿真）</label>
+        <div id="render-preview-host" class="mpp-preview-host">
+          <div class="mpp-preview-empty">点击「渲染预览」查看效果</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 标签2：模版库 ============ -->
+    <section class="mpp-tab-panel" id="tab-library">
+      <div class="mpp-section">
+        <div class="mpp-section-head">
+          <label class="mpp-label">我的模版</label>
+          <button id="btn-refresh-library" class="mpp-btn-text">刷新</button>
+        </div>
+        <div id="library-list" class="mpp-tpl-list">
+          <div class="mpp-loading">加载中…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 标签3：仿刻 ============ -->
+    <section class="mpp-tab-panel" id="tab-clone">
+      <div class="mpp-section">
+        <label class="mpp-label">公众号文章链接</label>
+        <input id="clone-url" type="url" class="mpp-input" placeholder="https://mp.weixin.qq.com/s/xxxxx">
+        <p class="mpp-hint">粘贴一篇你喜欢的公众号文章链接，扩展会打开它并抓取排版样式存为模版。</p>
+      </div>
+
+      <div class="mpp-section">
+        <label class="mpp-label">抓取模式</label>
+        <div class="mpp-segment">
+          <button class="mpp-seg-btn active" data-clone-mode="semantic">语义化（推荐）</button>
+          <button class="mpp-seg-btn" data-clone-mode="exact">精确快照</button>
+        </div>
+        <p class="mpp-hint"><b>语义化</b>：只提取标题/正文/引用等语义规则，通用性强。<br><b>精确</b>：1:1 保留原文排版快照，还原度高。</p>
+      </div>
+
+      <div class="mpp-section">
+        <label class="mpp-label">模版名称</label>
+        <input id="clone-name" type="text" class="mpp-input" placeholder="如：某某号深色代码风">
+      </div>
+
+      <button id="btn-clone" class="mpp-btn mpp-btn-primary mpp-btn-block">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>打开并抓取模版</span>
+      </button>
+
+      <div id="clone-status" class="mpp-status-area"></div>
+    </section>
+
+    <!-- 底部 toast -->
+    <div id="mpp-toast" class="mpp-toast"></div>
+  </div>
+
+  <!-- 脚本加载顺序：vendor → storage → templates → renderer → panel -->
+  <script src="../vendor/marked.min.js"></script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../storage/db.js"></script>
+  <script src="../templates/builtin.js"></script>
+  <script src="../templates/manager.js"></script>
+  <script src="../renderer/engine.js"></script>
+  <script src="../renderer/preview.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
